@@ -307,6 +307,7 @@ test("the CLI default anchors to its own apps/docs, not the working directory", 
   cpSync(validatorCli, path.join(scripts, "validate-output.mjs"));
   cpSync(postbuildCli, path.join(scripts, "postbuild.mjs"));
   cpSync(path.join(docsAppDir, "scripts/opensearch.mjs"), path.join(scripts, "opensearch.mjs"));
+  cpSync(path.join(docsAppDir, "scripts/og-cards"), path.join(scripts, "og-cards"), { recursive: true });
   cpSync(path.join(docsAppDir, "scripts/check-export-links.mjs"), path.join(scripts, "check-export-links.mjs"));
   cpSync(path.join(docsAppDir, "src"), path.join(appDir, "src"), { recursive: true });
   writeFileSync(path.join(appDir, "src/lib/fragment-translations.json"), '{}');

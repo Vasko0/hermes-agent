@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { canonicalUrl, localizedHref, publicHref, splitLocalePath, LOCALES } from '../src/lib/urls.ts';
 import { writeOpenSearch } from './opensearch.mjs';
+import { writeShareCards } from './og-cards/index.mjs';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const internalRoutes = new Set(['/_not-found', '/_global-error', '/404', '/500']);
@@ -194,7 +195,8 @@ export function finishExport(appDir = appRoot) {
   writeRedirects(outputDir, redirects);
   writeOpenSearch(outputDir);
   writeLocalizedArtifacts(outputDir);
-  return { pages: routes.length, redirects: redirects.length };
+  const { cards } = writeShareCards(outputDir);
+  return { pages: routes.length, redirects: redirects.length, cards };
 }
 
 if (import.meta.main) {
